@@ -6,17 +6,22 @@
   <title>PyBot — Изучение Python</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #111827;
-      --panel-2: #1f2937;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --accent-2: #93c5fd;
-      --border: #374151;
-      --ok: #34d399;
-      --bad: #f87171;
-      --code-bg: #090d16;
+      --bg: #fffdf5;
+      --panel: #ffffff;
+      --panel-2: #fefce8;
+      --yellow-soft: #fef9c3;
+      --yellow-border: #eab308;
+      --yellow-dark: #a16207;
+      --yellow-btn: #ca8a04;
+      --yellow-btn-hover: #a16207;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --code-bg: #fefce8;
     }
 
     * { box-sizing: border-box; }
@@ -38,9 +43,8 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 22px;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      border-bottom: 2px solid var(--yellow-border);
     }
 
     .brand {
@@ -50,12 +54,13 @@
       font-weight: 700;
       font-size: 1.08rem;
       letter-spacing: 0.01em;
+      color: var(--text);
     }
 
     .brand-badge {
-      background: var(--panel-2);
-      color: var(--accent-2);
-      border: 1px solid #4b5563;
+      background: var(--yellow-soft);
+      color: var(--yellow-dark);
+      border: 1px solid var(--yellow-border);
       padding: 3px 9px;
       border-radius: 6px;
       font-weight: 700;
@@ -65,12 +70,13 @@
     .progress-summary {
       font-size: 0.88rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
     .layout {
       display: grid;
       grid-template-columns: 280px 1fr;
-      min-height: calc(100vh - 59px);
+      min-height: calc(100vh - 61px);
     }
 
     aside {
@@ -82,9 +88,9 @@
     .topic-btn {
       width: 100%;
       text-align: left;
-      background: transparent;
+      background: #ffffff;
       color: var(--text);
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
       margin-bottom: 6px;
@@ -93,19 +99,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       transition: 0.15s ease;
     }
 
     .topic-btn:hover {
       background: var(--panel-2);
-      border-color: var(--border);
+      border-color: var(--yellow-border);
     }
 
     .topic-btn.active {
-      background: var(--panel-2);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--yellow-soft);
+      border-color: var(--yellow-dark);
+      color: var(--text);
       font-weight: 600;
     }
 
@@ -115,14 +121,15 @@
       border-radius: 6px;
       background: var(--panel-2);
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1px solid #fde047;
       white-space: nowrap;
     }
 
     .status-dot.done {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #6ee7b7;
+      background: var(--ok-bg);
+      border-color: #86efac;
+      color: var(--ok);
+      font-weight: 600;
     }
 
     main {
@@ -137,13 +144,14 @@
       border-radius: 10px;
       padding: 24px;
       margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(161, 98, 7, 0.04);
     }
 
     h1 {
       margin: 0 0 8px;
       font-size: 1.55rem;
       font-weight: 700;
-      color: #f9fafb;
+      color: var(--text);
     }
 
     .subtitle {
@@ -156,12 +164,13 @@
       margin-top: 0;
       font-size: 1.12rem;
       font-weight: 700;
-      color: var(--accent-2);
+      color: var(--yellow-dark);
     }
 
     .analogy-box {
       background: var(--panel-2);
-      border-left: 3px solid var(--accent);
+      border: 1px solid #fde047;
+      border-left: 4px solid var(--yellow-btn);
       padding: 12px 16px;
       border-radius: 6px;
       margin-bottom: 18px;
@@ -179,24 +188,24 @@
 
     pre {
       background: var(--code-bg);
-      border: 1px solid var(--border);
+      border: 1px solid #fde047;
       border-radius: 8px;
       padding: 14px 16px;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.92rem;
-      color: #d1d5db;
+      color: var(--text);
     }
 
     .code-explain {
       background: var(--panel-2);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px 14px;
       font-size: 0.9rem;
       color: var(--muted);
     }
 
-    /* Переключатель секций: Практическая / Теоретическая */
     .mode-tabs {
       display: flex;
       gap: 10px;
@@ -205,7 +214,7 @@
     }
 
     .mode-tab {
-      background: var(--panel-2);
+      background: #ffffff;
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -217,19 +226,20 @@
     }
 
     .mode-tab:hover {
-      border-color: #6b7280;
+      background: var(--panel-2);
+      border-color: var(--yellow-border);
       color: var(--text);
     }
 
     .mode-tab.active {
-      background: #1e293b;
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--yellow-soft);
+      border-color: var(--yellow-dark);
+      color: var(--text);
     }
 
     .task-box {
       background: var(--panel-2);
-      border: 1px solid var(--border);
+      border: 1px solid #fde047;
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 16px;
@@ -237,18 +247,19 @@
 
     .task-goal {
       font-weight: 600;
-      color: #f9fafb;
+      color: var(--text);
       margin-bottom: 6px;
     }
 
     .expected-out {
       font-family: ui-monospace, Consolas, monospace;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid var(--yellow-border);
       padding: 5px 10px;
       border-radius: 6px;
       display: inline-block;
-      color: var(--accent-2);
+      color: var(--yellow-dark);
+      font-weight: 600;
       font-size: 0.88rem;
       margin-top: 6px;
     }
@@ -257,8 +268,8 @@
       width: 100%;
       min-height: 155px;
       background: var(--code-bg);
-      color: #f3f4f6;
-      border: 1px solid var(--border);
+      color: var(--text);
+      border: 1px solid var(--yellow-border);
       border-radius: 8px;
       padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -269,7 +280,8 @@
     }
 
     textarea.code-editor:focus {
-      border-color: var(--accent);
+      border-color: var(--yellow-dark);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
     }
 
     .theory-quiz-list {
@@ -281,14 +293,14 @@
 
     .quiz-item {
       background: var(--panel-2);
-      border: 1px solid var(--border);
+      border: 1px solid #fde047;
       border-radius: 8px;
       padding: 14px 16px;
     }
 
     .quiz-q-title {
       font-weight: 600;
-      color: #f9fafb;
+      color: var(--text);
       margin-bottom: 8px;
       font-size: 0.95rem;
     }
@@ -303,37 +315,49 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.9rem;
       color: var(--text);
-      background: var(--code-bg);
-      border: 1px solid transparent;
+      background: #ffffff;
+      border: 1px solid var(--border);
     }
 
     .quiz-option:hover {
-      border-color: #4b5563;
+      border-color: var(--yellow-border);
+      background: #fffef7;
     }
 
     .quiz-option input {
-      accent-color: var(--accent);
+      accent-color: var(--yellow-dark);
       cursor: pointer;
     }
 
     .quiz-feedback {
       margin-top: 8px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
       display: none;
+      padding: 6px 10px;
+      border-radius: 6px;
     }
 
     .quiz-feedback.show {
       display: block;
     }
 
-    .quiz-feedback.ok { color: var(--ok); }
-    .quiz-feedback.err { color: var(--bad); }
+    .quiz-feedback.ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid #bbf7d0;
+    }
+
+    .quiz-feedback.err {
+      color: var(--bad);
+      background: var(--bad-bg);
+      border: 1px solid #fecaca;
+    }
 
     .actions {
       display: flex;
@@ -343,10 +367,10 @@
     }
 
     button.primary {
-      background: #1d4ed8;
-      color: #f9fafb;
+      background: var(--yellow-btn);
+      color: #ffffff;
       font-weight: 600;
-      border: 1px solid #3b82f6;
+      border: 1px solid var(--yellow-dark);
       padding: 10px 18px;
       border-radius: 8px;
       cursor: pointer;
@@ -355,7 +379,7 @@
     }
 
     button.primary:hover {
-      background: #2563eb;
+      background: var(--yellow-btn-hover);
     }
 
     .bot-review {
@@ -363,7 +387,7 @@
       border-radius: 8px;
       padding: 16px;
       background: var(--panel-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--yellow-border);
       display: none;
     }
 
@@ -371,8 +395,15 @@
       display: block;
     }
 
-    .bot-review.ok { border-color: var(--ok); }
-    .bot-review.err { border-color: var(--bad); }
+    .bot-review.ok {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .bot-review.err {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
 
     .bot-review-header {
       display: flex;
@@ -384,17 +415,16 @@
 
     .sim-output {
       margin-top: 10px;
-      background: var(--code-bg);
+      background: #ffffff;
       border: 1px solid var(--border);
       padding: 10px 12px;
       border-radius: 6px;
       font-family: ui-monospace, Consolas, monospace;
       font-size: 0.88rem;
-      color: #d1d5db;
+      color: var(--text);
       white-space: pre-wrap;
     }
 
-    /* Плавающий ассистент */
     .robot-widget {
       position: fixed;
       right: 20px;
@@ -408,10 +438,10 @@
     .robot-chat {
       width: 340px;
       max-width: calc(100vw - 32px);
-      background: var(--panel);
-      border: 1px solid #4b5563;
+      background: #ffffff;
+      border: 1px solid var(--yellow-border);
       border-radius: 10px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 28px rgba(161, 98, 7, 0.16);
       overflow: hidden;
       margin-bottom: 12px;
       display: none;
@@ -422,9 +452,9 @@
     }
 
     .robot-chat-top {
-      background: var(--panel-2);
-      color: #f9fafb;
-      border-bottom: 1px solid var(--border);
+      background: var(--yellow-soft);
+      color: var(--text);
+      border-bottom: 1px solid var(--yellow-border);
       padding: 11px 16px;
       display: flex;
       justify-content: space-between;
@@ -434,8 +464,8 @@
     }
 
     .robot-close {
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid var(--yellow-border);
       color: var(--text);
       border-radius: 6px;
       padding: 2px 8px;
@@ -451,6 +481,7 @@
       flex-direction: column;
       gap: 10px;
       font-size: 0.88rem;
+      background: #ffffff;
     }
 
     .msg {
@@ -461,13 +492,15 @@
 
     .msg.bot {
       background: var(--panel-2);
-      border: 1px solid var(--border);
+      border: 1px solid #fde047;
+      color: var(--text);
       align-self: flex-start;
     }
 
     .msg.user {
-      background: #1e293b;
-      border: 1px solid #475569;
+      background: #fef08a;
+      border: 1px solid var(--yellow-border);
+      color: var(--text);
       align-self: flex-end;
     }
 
@@ -481,7 +514,7 @@
     }
 
     .quick-btn {
-      background: var(--panel);
+      background: #ffffff;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -491,7 +524,8 @@
     }
 
     .quick-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--yellow-dark);
+      background: var(--yellow-soft);
     }
 
     .robot-input-row {
@@ -501,17 +535,17 @@
 
     .robot-input-row input {
       flex: 1;
-      background: var(--code-bg);
+      background: #ffffff;
       border: none;
-      color: #f9fafb;
+      color: var(--text);
       padding: 10px 12px;
       outline: none;
       font-size: 0.88rem;
     }
 
     .robot-input-row button {
-      background: var(--panel-2);
-      color: var(--accent-2);
+      background: var(--yellow-soft);
+      color: var(--yellow-dark);
       border: none;
       border-left: 1px solid var(--border);
       padding: 0 14px;
@@ -523,19 +557,20 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--panel-2);
-      color: #f9fafb;
-      border: 1px solid #4b5563;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--yellow-border);
       border-radius: 8px;
       padding: 10px 16px;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(161, 98, 7, 0.14);
     }
 
     .robot-fab:hover {
-      border-color: var(--accent);
+      background: var(--yellow-soft);
+      border-color: var(--yellow-dark);
     }
 
     @media (max-width: 860px) {
@@ -562,7 +597,6 @@
     </main>
   </div>
 
-  <!-- Виджет ассистента -->
   <div class="robot-widget">
     <div class="robot-chat open" id="robotChat">
       <div class="robot-chat-top">
@@ -586,69 +620,6 @@
   </div>
 
   <script>
-    const THEORY_QUESTIONS = [
-      {
-        q: "Какая команда выводит текст или значение на экран в Python?",
-        options: ["print()", "echo()", "show()", "write()"],
-        correct: 0,
-        explain: "Для вывода информации на экран используется встроенная функция print()."
-      },
-      {
-        q: "Как правильно записать текстовую строку в Python?",
-        options: ["В квадратных скобках [текст]", "В кавычках \"текст\" или 'текст'", "В фигурных скобках {текст}", "Без скобок и знаков"],
-        correct: 1,
-        explain: "Строки (str) заключаются в одинарные '...' или двойные \"...\" кавычки."
-      },
-      {
-        q: "Какой оператор проверяет равенство двух значений в условии?",
-        options: ["=", "==", "!=", "==="],
-        correct: 1,
-        explain: "Двойное равно == сравнивает два значения, а одинарное = присваивает значение переменной."
-      },
-      {
-        q: "Что вернёт выражение 10 // 3 в Python?",
-        options: ["3.333", "1", "3", "30"],
-        correct: 2,
-        explain: "Оператор // выполняет целочисленное деление и отбрасывает дробную часть: 10 // 3 равно 3."
-      },
-      {
-        q: "Что вернёт выражение 10 % 3 в Python?",
-        options: ["3", "1", "0", "3.3"],
-        correct: 1,
-        explain: "Оператор % находит остаток от деления: 10 = 3 * 3 + 1, остаток равен 1."
-      },
-      {
-        q: "Какой тип данных возвращает функция input() по умолчанию?",
-        options: ["int (целое число)", "float (дробное число)", "str (строка)", "bool (логический тип)"],
-        correct: 2,
-        explain: "input() всегда возвращает строку (str), поэтому для чисел используют int(input()) или float(input())."
-      },
-      {
-        q: "Какой символ ставится в конце заголовков if, elif, else, for, while и def?",
-        options: ["Точка с запятой ';'", "Двоеточие ':'", "Запятая ','", "Восклицательный знак '!'"],
-        correct: 1,
-        explain: "В Python блок кода после условий, циклов и функций всегда открывается двоеточием ':' и отступом."
-      },
-      {
-        q: "Какой индекс имеет самый первый элемент списка my_list?",
-        options: ["1", "0", "-1", "Зависит от длины списка"],
-        correct: 1,
-        explain: "Индексация списков в Python начинается с 0: my_list[0] — первый элемент."
-      },
-      {
-        q: "Какой метод добавляет новый элемент в конец списка?",
-        options: ["push()", "add()", "append()", "insert_end()"],
-        correct: 2,
-        explain: "Метод .append(x) добавляет элемент x в конец списка."
-      },
-      {
-        q: "Какое ключевое слово возвращает результат из функции?",
-        options: ["send", "output", "return", "break"],
-        correct: 2,
-        explain: "Оператор return завершает выполнение функции и возвращает значение в место вызова."
-      }
-    ];
-
     const TOPICS = [
       {
         id: 1,
@@ -663,6 +634,26 @@
         code: `print("Привет, мир!")\nprint(10 + 5)\nprint("Уровень:", 1)`,
         codeExplain: "Первая строка выводит текст, вторая вычисляет сумму 15, третья выводит строку и число через пробел.",
         simpleExplain: "Напиши print, затем в круглых скобках укажи строку в кавычках или выражение: например, print(\"Привет, Python!\").",
+        questions: [
+          {
+            q: "Какая функция выводит текст или значение на экран в Python?",
+            options: ["print()", "echo()", "show()", "write()"],
+            correct: 0,
+            explain: "Для вывода информации на экран используется встроенная функция print()."
+          },
+          {
+            q: "Как правильно записать текстовую строку внутри print()?",
+            options: ["Без кавычек", "В кавычках \"...\" или '...'", "В фигурных скобках {...}", "В квадратных скобках [...]"],
+            correct: 1,
+            explain: "Текстовые строки заключаются в одинарные или двойные кавычки."
+          },
+          {
+            q: "Что выведет команда print(5 + 3)?",
+            options: ["5 + 3", "8", "53", "Ошибка"],
+            correct: 1,
+            explain: "Выражение 5 + 3 без кавычек вычисляется как арифметическая сумма и выводит 8."
+          }
+        ],
         task: {
           goal: "Напиши программу, которая выведет на экран фразу: Привет, Python!",
           expected: "Привет, Python!",
@@ -703,6 +694,26 @@
         code: `hero = "Артур"\nhp = 100\nhp = hp - 25\nprint(hero, hp)`,
         codeExplain: "Переменной hero присвоена строка \"Артур\", переменной hp — число 100, затем значение hp уменьшено на 25.",
         simpleExplain: "Слева от '=' укажите имя переменной, справа — значение. Например: score = 50, а затем выведите print(score).",
+        questions: [
+          {
+            q: "Какой оператор используется для присваивания значения переменной?",
+            options: ["==", "=", "->", ":="],
+            correct: 1,
+            explain: "Одинарный знак '=' присваивает значение переменной."
+          },
+          {
+            q: "Какое имя переменной является некорректным в Python?",
+            options: ["player_hp", "score2", "2nd_place", "total_sum"],
+            correct: 2,
+            explain: "Имя переменной не может начинаться с цифры."
+          },
+          {
+            q: "Что выведет print(\"score\"), если есть переменная score = 50?",
+            options: ["50", "score", "Ошибка", "None"],
+            correct: 1,
+            explain: "В кавычках передаётся строка 'score', а не значение переменной score."
+          }
+        ],
         task: {
           goal: "Создай переменную score со значением 50 и выведи её на экран с помощью print(score).",
           expected: "50",
@@ -748,6 +759,26 @@
         code: `apples = 17\nkids = 5\nprint("Целая часть:", apples // kids)\nprint("Остаток:", apples % kids)`,
         codeExplain: "17 // 5 даёт 3 (целая часть), а 17 % 5 даёт 2 (остаток от деления).",
         simpleExplain: "Для остатка от деления используется оператор %. Например: print(23 % 5).",
+        questions: [
+          {
+            q: "Какой оператор возвращает остаток от деления?",
+            options: ["//", "/", "%", "**"],
+            correct: 2,
+            explain: "Оператор % вычисляет остаток от деления."
+          },
+          {
+            q: "Что вернёт выражение 7 // 2 в Python?",
+            options: ["3.5", "3", "1", "4"],
+            correct: 1,
+            explain: "Оператор // выполняет целочисленное деление и отбрасывает дробную часть."
+          },
+          {
+            q: "Какой тип результата всегда возвращает обычный оператор деления /?",
+            options: ["int", "float", "str", "bool"],
+            correct: 1,
+            explain: "Обычное деление / в Python всегда возвращает число с плавающей точкой (float)."
+          }
+        ],
         task: {
           goal: "Вычисли и выведи на экран остаток от деления числа 23 на 5 (используй оператор %).",
           expected: "3",
@@ -778,6 +809,26 @@
         code: `age_text = input("Введите возраст: ")\nage = int(age_text)\nprint("Через год:", age + 1)`,
         codeExplain: "Строка из input() преобразуется в int, после чего к числу прибавляется 1.",
         simpleExplain: "Считайте число через x = int(input()) и выведите удвоенное значение через print(x * 2).",
+        questions: [
+          {
+            q: "Какой тип данных возвращает функция input() по умолчанию?",
+            options: ["int", "str", "float", "list"],
+            correct: 1,
+            explain: "Функция input() всегда возвращает строку (str)."
+          },
+          {
+            q: "Зачем используют int(input()) при работе с числами?",
+            options: ["Чтобы вывести текст на экран", "Чтобы преобразовать введённую строку в целое число", "Чтобы остановить программу", "Чтобы создать список"],
+            correct: 1,
+            explain: "Функция int() переводит строковый ввод в целое число для вычислений."
+          },
+          {
+            q: "Что произойдёт, если умножить строку \"6\" на 2 без преобразования в int?",
+            options: ["Получится 12", "Получится строка \"66\"", "Будет SyntaxError", "Вернётся 0"],
+            correct: 1,
+            explain: "Умножение строки на число повторяет строку: \"6\" * 2 даёт \"66\"."
+          }
+        ],
         task: {
           goal: "Напиши программу, которая считывает число через int(input()) в переменную x и выводит x * 2.",
           expected: "Удвоенное число (например, при вводе 6 выведет 12)",
@@ -810,6 +861,26 @@
         code: `temp = 25\nif temp > 20:\n    print("Тепло")\nelse:\n    print("Прохладно")`,
         codeExplain: "Так как условие temp > 20 истинно, выполняется ветка if с отступом.",
         simpleExplain: "Проверьте hp == 0 через if, поставьте двоеточие ':' и выведите \"Игра окончена\" с отступом.",
+        questions: [
+          {
+            q: "Какой символ ставится в конце строки с условием if?",
+            options: [";", ":", ",", "."],
+            correct: 1,
+            explain: "Заголовок условного блока в Python завершается двоеточием ':'."
+          },
+          {
+            q: "Какой оператор проверяет равенство двух значений в условии?",
+            options: ["=", "==", "!=", "<="],
+            correct: 1,
+            explain: "Для проверки равенства используется '=='."
+          },
+          {
+            q: "Как в Python обозначается код, который выполняется внутри блока if?",
+            options: ["Отступом (пробелами)", "Фигурными скобками {}", "Слово end", "Квадратными скобками []"],
+            correct: 0,
+            explain: "Вложенность блоков кода в Python задаётся отступами."
+          }
+        ],
         task: {
           goal: "Дана переменная hp = 0. Напиши условие: если hp == 0, вывести \"Игра окончена\".",
           expected: "Игра окончена",
@@ -850,6 +921,26 @@
         code: `i = 1\nwhile i <= 3:\n    print("Шаг", i)\n    i += 1`,
         codeExplain: "Счётчик i принимает значения 1, 2, 3; после увеличения до 4 условие i <= 3 становится ложным.",
         simpleExplain: "Задайте i = 1, в цикле while i <= 3 выведите print(i) и увеличьте счётчик через i += 1.",
+        questions: [
+          {
+            q: "Когда останавливается цикл while?",
+            options: ["Когда выполнится 10 раз", "Когда условие в заголовке станет ложным", "Всегда после первой строки", "Никогда"],
+            correct: 1,
+            explain: "Цикл while работает, пока его условие истинно, и завершается при ложном условии."
+          },
+          {
+            q: "К чему может привести отсутствие изменения счётчика внутри цикла while?",
+            options: ["К бесконечному циклу", "К автоматическому удалению файла", "К ошибке импорта", "Ни к чему"],
+            correct: 0,
+            explain: "Если условие никогда не станет ложным, цикл будет повторяться бесконечно."
+          },
+          {
+            q: "Какое ключевое слово досрочно прерывает выполнение цикла?",
+            options: ["stop", "break", "exit", "pass"],
+            correct: 1,
+            explain: "Оператор break прерывает цикл."
+          }
+        ],
         task: {
           goal: "Напиши цикл while, который выведет числа 1, 2, 3 (каждое на новой строке).",
           expected: "1\n2\n3",
@@ -879,6 +970,26 @@
         code: `for i in range(1, 4):\n    print("Уровень", i)`,
         codeExplain: "Цикл выполняется трижды для значений 1, 2 и 3.",
         simpleExplain: "Используйте for i in range(3): и внутри с отступом напишите print(\"Привет\").",
+        questions: [
+          {
+            q: "Какие числа генерирует range(3)?",
+            options: ["1, 2, 3", "0, 1, 2", "0, 1, 2, 3", "3, 2, 1"],
+            correct: 1,
+            explain: "range(3) начинает с 0 и останавливается до 3: 0, 1, 2."
+          },
+          {
+            q: "Включается ли верхняя граница в range(1, 4)?",
+            options: ["Да, включает 4", "Нет, верхняя граница не включается (выходят 1, 2, 3)", "Только для чётных чисел", "Зависит от ОС"],
+            correct: 1,
+            explain: "Верхняя граница диапазона range(start, stop) в Python не включается."
+          },
+          {
+            q: "Какой синтаксис цикла for с range() верный?",
+            options: ["for i range(3):", "for i in range(3):", "for (i in range(3))", "foreach i in range(3):"],
+            correct: 1,
+            explain: "Правильная запись: for i in range(3):"
+          }
+        ],
         task: {
           goal: "С помощью цикла for и range() выведи слово \"Привет\" ровно 3 раза.",
           expected: "Привет\nПривет\nПривет",
@@ -910,6 +1021,26 @@
         code: `bag = ["меч", "щит"]\nbag.append("зелье")\nprint(bag[0])\nprint(len(bag))`,
         codeExplain: "bag[0] обращается к первому элементу, а len(bag) возвращает длину списка.",
         simpleExplain: "Первый элемент списка nums имеет индекс 0: print(nums[0]).",
+        questions: [
+          {
+            q: "Какой индекс имеет первый элемент списка в Python?",
+            options: ["1", "0", "-1", "Зависит от типа элементов"],
+            correct: 1,
+            explain: "Индексация списков в Python начинается с нуля."
+          },
+          {
+            q: "Какой метод добавляет элемент в конец списка?",
+            options: ["push()", "append()", "add()", "extend_item()"],
+            correct: 1,
+            explain: "Метод append() добавляет элемент в конец списка."
+          },
+          {
+            q: "Что выведет nums[1] для списка nums = [10, 20, 30]?",
+            options: ["10", "20", "30", "Ошибка"],
+            correct: 1,
+            explain: "Индекс 0 — это 10, индекс 1 — это 20."
+          }
+        ],
         task: {
           goal: "Дан список nums = [10, 20, 30]. Выведи на экран первый элемент списка (число 10) по индексу.",
           expected: "10",
@@ -944,6 +1075,26 @@
         code: `player = {"name": "Макс", "coins": 50}\nplayer["coins"] = 75\nprint(player["name"])`,
         codeExplain: "Значение по ключу \"name\" извлекается выражением player[\"name\"].",
         simpleExplain: "Обратитесь к ключу \"name\" в словаре bot: print(bot[\"name\"]).",
+        questions: [
+          {
+            q: "Какие скобки используются при создании словаря (dict)?",
+            options: ["Квадратные []", "Фигурные {}", "Круглые ()", "Угловые <>"],
+            correct: 1,
+            explain: "Словари в Python записываются в фигурных скобках {}."
+          },
+          {
+            q: "Как получить значение по ключу \"name\" из словаря bot?",
+            options: ["bot.name", "bot[\"name\"]", "bot(name)", "bot->name"],
+            correct: 1,
+            explain: "Доступ по ключу выполняется через квадратные скобки: bot[\"name\"]."
+          },
+          {
+            q: "Что хранит словарь в Python?",
+            options: ["Только числа по порядку", "Пары «ключ: значение»", "Только строки", "Файлы на диске"],
+            correct: 1,
+            explain: "Словарь хранит данные в виде пар «ключ — значение»."
+          }
+        ],
         task: {
           goal: "Дан словарь bot = {\"name\": \"PyBot\", \"power\": 9000}. Выведи значение ключа \"name\".",
           expected: "PyBot",
@@ -973,6 +1124,26 @@
         code: `def add(a, b):\n    return a + b\n\nres = add(3, 4)\nprint(res)`,
         codeExplain: "Функция add принимает два аргумента и возвращает их сумму.",
         simpleExplain: "Объявите def square(x):, верните x * x через return и вызовите print(square(4)).",
+        questions: [
+          {
+            q: "Какое ключевое слово начинает объявление функции в Python?",
+            options: ["func", "def", "function", "return"],
+            correct: 1,
+            explain: "Функции объявляются с помощью ключевого слова def."
+          },
+          {
+            q: "Какой оператор возвращает результат из функции в место вызова?",
+            options: ["give", "return", "output", "send"],
+            correct: 1,
+            explain: "Оператор return возвращает значение из функции."
+          },
+          {
+            q: "Что вернёт вызов square(4), если функция возвращает x * x?",
+            options: ["8", "16", "4", "None"],
+            correct: 1,
+            explain: "При x = 4 выражение x * x равно 4 * 4 = 16."
+          }
+        ],
         task: {
           goal: "Напиши функцию square(x), которая возвращает квадрат числа x (x * x), и выведи print(square(4)).",
           expected: "16",
@@ -1001,6 +1172,10 @@
     const completed = {};
     const selectedAnswers = {};
 
+    function getTopicQuestions(topic) {
+      return topic.questions || [];
+    }
+
     function renderSidebar() {
       const el = document.getElementById("topicList");
       el.innerHTML = TOPICS.map(t => {
@@ -1019,6 +1194,7 @@
 
     function renderTopic() {
       const topic = TOPICS.find(t => t.id === activeId);
+      const questions = getTopicQuestions(topic);
       const theoryEl = document.getElementById("theoryCard");
       const workspaceEl = document.getElementById("workspaceCard");
 
@@ -1036,7 +1212,7 @@
       const tabsHtml = `
         <div class="mode-tabs">
           <button class="mode-tab ${activeSection === "practice" ? "active" : ""}" onclick="switchSection('practice')">Практическая работа</button>
-          <button class="mode-tab ${activeSection === "theory" ? "active" : ""}" onclick="switchSection('theory')">Теоретическая работа (10 вопросов)</button>
+          <button class="mode-tab ${activeSection === "theory" ? "active" : ""}" onclick="switchSection('theory')">Теоретическая работа (${questions.length})</button>
         </div>
       `;
 
@@ -1055,13 +1231,14 @@
           <div class="bot-review" id="botReview"></div>
         `;
       } else {
-        const questionsHtml = THEORY_QUESTIONS.map((item, idx) => {
-          const picked = selectedAnswers[idx];
+        const topicMap = selectedAnswers[topic.id] || {};
+        const questionsHtml = questions.map((item, idx) => {
+          const picked = topicMap[idx];
           const optsHtml = item.options.map((opt, oIdx) => {
             const checked = picked === oIdx ? "checked" : "";
             return `
               <label class="quiz-option">
-                <input type="radio" name="tq_${idx}" value="${oIdx}" ${checked} onchange="pickTheoryAnswer(${idx}, ${oIdx})" />
+                <input type="radio" name="tq_${topic.id}_${idx}" value="${oIdx}" ${checked} onchange="pickTheoryAnswer(${topic.id}, ${idx}, ${oIdx})" />
                 <span>${escapeHtml(opt)}</span>
               </label>
             `;
@@ -1078,7 +1255,7 @@
 
         workspaceEl.innerHTML = `
           ${tabsHtml}
-          <h2>Теоретическая работа: 10 вопросов</h2>
+          <h2>Теоретическая работа по теме: ${escapeHtml(topic.title)}</h2>
           <div class="theory-quiz-list">${questionsHtml}</div>
           <div class="actions">
             <button class="primary" onclick="checkTheoryQuiz()">Проверить ответы</button>
@@ -1093,14 +1270,19 @@
       renderTopic();
     }
 
-    function pickTheoryAnswer(qIdx, oIdx) {
-      selectedAnswers[qIdx] = oIdx;
+    function pickTheoryAnswer(topicId, qIdx, oIdx) {
+      if (!selectedAnswers[topicId]) selectedAnswers[topicId] = {};
+      selectedAnswers[topicId][qIdx] = oIdx;
     }
 
     function checkTheoryQuiz() {
+      const topic = TOPICS.find(t => t.id === activeId);
+      const questions = getTopicQuestions(topic);
+      const topicMap = selectedAnswers[topic.id] || {};
       let score = 0;
-      THEORY_QUESTIONS.forEach((item, idx) => {
-        const picked = selectedAnswers[idx];
+
+      questions.forEach((item, idx) => {
+        const picked = topicMap[idx];
         const fb = document.getElementById(`quizFeedback_${idx}`);
         if (picked === item.correct) {
           score += 1;
@@ -1113,15 +1295,15 @@
       });
 
       const box = document.getElementById("theoryReview");
-      const allRight = score === THEORY_QUESTIONS.length;
+      const allRight = score === questions.length;
       box.className = "bot-review show " + (allRight ? "ok" : "err");
       box.innerHTML = `
         <div class="bot-review-header">
-          <span>${allRight ? "Тест пройден полностью" : "Результат проверки теории"}</span>
+          <span>${allRight ? "Теория по разделу усвоена" : "Результат проверки теории"}</span>
         </div>
-        <div>Правильных ответов: <strong>${score} из ${THEORY_QUESTIONS.length}</strong>.</div>
+        <div>Правильных ответов: <strong>${score} из ${questions.length}</strong>.</div>
       `;
-      addBotMessage(`Теоретическая работа проверена: ${score} из ${THEORY_QUESTIONS.length}.`, "bot");
+      addBotMessage(`Теория по теме «${topic.title}»: ${score} из ${questions.length}.`, "bot");
     }
 
     function runBotCheck() {
@@ -1212,7 +1394,7 @@
 
     renderSidebar();
     renderTopic();
-    addBotMessage("Ассистент готов к работе. Выберите вкладку практики или теоретического теста из 10 вопросов.", "bot");
+    addBotMessage("Ассистент готов к работе. Выберите вкладку практики или теоретической работы по текущему разделу.", "bot");
   </script>
 </body>
 </html>
